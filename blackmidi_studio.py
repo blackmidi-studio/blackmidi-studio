@@ -603,7 +603,7 @@ function expBody(notes){const m=new TextEncoder().encode(JSON.stringify({bpm:S.b
 /* velocity lane */
 let vl=null;
 function setV(e){const x=e.offsetX,v=clamp(Math.round((VH-e.offsetY)/(VH-8)*127),1,127),lo=Math.min(vl.x,x)-5,hi=Math.max(vl.x,x)+5;vl.x=x;
- const a0=tx(lo),a1=tx(hi);vis(a0,a1,n=>{if(n[0]>=a0&&n[0]<=a1&&(!sel.size||sel.has(n))&&usable(n))n[3]=v})draw()}
+ const a0=tx(lo),a1=tx(hi);vis(a0,a1,n=>{if(n[0]>=a0&&n[0]<=a1&&(!sel.size||sel.has(n))&&usable(n))n[3]=v});draw()}
 vc.onpointerdown=e=>{vc.setPointerCapture(e.pointerId);const d0=IXDirty;push();IXDirty=d0;vl={x:e.offsetX};setV(e)};
 vc.onpointermove=e=>{if(vl)setV(e)};vc.onpointerup=vc.onpointercancel=()=>{vl=null};
 $('#vsl').onpointerdown=()=>{if(sel.size)push()};

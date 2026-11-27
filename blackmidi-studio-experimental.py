@@ -299,7 +299,7 @@ input[type=number]{width:60px;height:40px;background:#2c313b;color:inherit;borde
 .chip.m{filter:grayscale(1);opacity:.25}.chip{position:relative}.chip.lk::after{content:"\1F512";position:absolute;top:0;right:1px;font-size:9px}
 #wrap{flex:1;min-height:0;position:relative}
 #roll{position:absolute;inset:0;width:100%;height:100%;display:block}
-#vw{height:64px;flex:none;position:relative;border-top:1px solid #333}#vlane{position:absolute;inset:0;width:100%;height:100%;display:block}#vx{position:absolute;right:6px;top:4px;width:34px;height:26px;opacity:.85}.xv #wrap{display:none}.xv #vw{flex:1;height:auto}#zb{position:absolute;right:14px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:2}#zb button{width:38px;height:34px;opacity:.85;font-size:12px}.rr select{height:32px;width:58px;flex:none}#tt{display:none}.tm #tt{display:flex}.tm #r2,.tm #vw{display:none}#st{display:none}.stm:not(.tm) #st{display:flex}.stm:not(.tm) #r2{display:none}#st input{width:56px;height:40px;flex:none}#st b{flex:none;color:#9aa0ad}#snap{width:76px;font-size:12px;padding:0 2px}
+#vw{height:64px;flex:none;position:relative;border-top:1px solid #333}#vlane{position:absolute;inset:0;width:100%;height:100%;display:block}#vx{position:absolute;right:6px;top:4px;width:34px;height:26px;opacity:.85}.xv #wrap{display:none}.xv #vw{flex:1;height:auto}#zb{position:absolute;right:14px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:2}#zb button{width:38px;height:34px;opacity:.85;font-size:12px}.rr select{height:32px;width:58px;flex:none}#tt{display:none}.tm #tt{display:flex}.tm #r2,.tm #vw{display:none}#st{display:none}#nt{display:none}.stm:not(.tm) #st{display:flex}.stm:not(.tm) #nt{display:flex}.stm:not(.tm) #r2{display:none}#st input{width:56px;height:40px;flex:none}#st b{flex:none;color:#9aa0ad}#snap{width:76px;font-size:12px;padding:0 2px}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:78dvh;overflow:auto;background:#1e2128;border-radius:16px 16px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #000a;touch-action:pan-y;z-index:5}
 .hide{display:none}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:15px}
@@ -436,7 +436,7 @@ function pDown(p){if(TMODE)return tDown(p);if(p.y>H-18&&p.x>KEYW){act={k:'sx'};s
 function pMove(p){const a=act;if(!a)return;
  if(a.k=='sx'||a.k=='sy')sbMove(p,a.k);
  else if(a.k=='tp'||a.k=='th')tMove(p);
- else if(a.k=='str'){const s=a.a;if(STR.axis=='x'){const t=sn(tx(p.x));if(a.side)s.ne=t;else s.ns=t;if(s.ne==s.ns){if(a.side)s.ne++;else s.ns++}}else{const q=clamp(ty(p.y),0,127);if(a.side)s.ny1=q;else s.ny0=q;if(s.ny1<=s.ny0){if(a.side)s.ny1=s.ny0+1;else s.ny0=s.ny1-1}}strApply(s);a.changed=1;strSync();draw()}
+ else if(a.k=='str'){const s=a.a;if(STR.axis=='x'){const t=sn(tx(p.x));if(a.side)s.ne=t;else s.ns=t;if(s.ne==s.ns){if(a.side)s.ne++;else s.ns++}}else{const q=clamp(ty(p.y),0,127);if(a.side){s.ny0=q;if(s.ny0>=s.ny1)s.ny0=s.ny1-1}else{s.ny1=q;if(s.ny1<=s.ny0)s.ny1=s.ny0+1}}strApply(s);a.changed=1;strSync();draw()}
  else if(a.k=='cur'){cur=sn(tx(p.x));draw()}
  else if(a.k=='key'){const q=ty(p.y);if(q!=a.q&&q>=0&&q<128){a.q=q;beep(q,vel,ach)}}
  else if(a.k=='pan'){ox=Math.max(0,a.ox-(p.x-a.x));oy=clampY(a.oy-(p.y-a.y));draw()}
